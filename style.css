@@ -1,0 +1,47 @@
+:root {
+  color-scheme: dark;
+  --ground: #0b0e14;
+  --panel: #141922;
+  --line: #2a3140;
+  --text: #e4e8ef;
+  --muted: #a3adbe;
+  --accent: #7aa7ff;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--text); font: 16px/1.5 system-ui, sans-serif; }
+header, main, footer { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+header { padding-top: 56px; padding-bottom: 32px; }
+h1 { margin: 0 0 8px; font-size: clamp(30px, 5vw, 42px); line-height: 1.15; letter-spacing: -.02em; }
+header p { margin: 0; max-width: 56ch; color: var(--muted); font-size: 18px; }
+
+ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+li a { display: flex; flex-direction: column; height: 100%; overflow: hidden; color: inherit; text-decoration: none; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+li a:hover { border-color: var(--accent); }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+li img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; background: var(--ground); border-bottom: 1px solid var(--line); }
+li a > div { padding: 16px 18px 20px; }
+h2 { margin: 0 0 6px; font-size: 19px; line-height: 1.3; }
+li a:hover h2 { color: var(--accent); }
+li p { margin: 0; color: var(--muted); font-size: 15px; }
+
+/* The first project takes a whole row, with its picture beside the text. */
+.lead { grid-column: 1 / -1; }
+.lead a { flex-direction: row; align-items: center; }
+.lead img { width: 56%; flex: none; aspect-ratio: 1200 / 630; border-bottom: 0; border-right: 1px solid var(--line); }
+.lead a > div { padding: 24px 32px; }
+.lead h2 { font-size: 26px; }
+.lead p { font-size: 17px; }
+
+footer { margin-top: 48px; padding-bottom: 48px; color: var(--muted); font-size: 14px; }
+footer a { color: var(--accent); }
+
+@media (max-width: 900px) { ul { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) {
+  header { padding-top: 32px; padding-bottom: 24px; }
+  ul { grid-template-columns: 1fr; }
+  .lead a { flex-direction: column; align-items: stretch; }
+  .lead img { width: 100%; border-right: 0; border-bottom: 1px solid var(--line); }
+  .lead a > div { padding: 16px 18px 20px; }
+  .lead h2 { font-size: 21px; }
+  .lead p { font-size: 15px; }
+}
